@@ -34,11 +34,29 @@ public class UsersController {
 	{
 		return US.signin(data);
 	}
+
+	@PostMapping("/jwt/generate")
+	public Object generateJwtToken(@RequestBody Map<String, Object> data)
+	{
+		return US.generateJwtToken(data);
+	}
+
+	@PostMapping("/jwt/validate")
+	public Object validateJwtToken(@RequestBody Map<String, Object> data)
+	{
+		return US.validateJwtToken(data);
+	}
 	
 	@GetMapping("/uinfo")
 	public Object uinfo(@RequestHeader("Token") String token)
 	{
 		return US.uinfo(token);
+	}
+
+	@GetMapping("/users")
+	public Object users(@RequestHeader("Token") String token)
+	{
+		return US.users(token);
 	}
 	
 	

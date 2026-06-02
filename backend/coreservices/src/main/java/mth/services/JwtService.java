@@ -31,6 +31,21 @@ public class JwtService {
 				.signWith(key)		
 				.compact();
 	}
+
+	public Object generateJWT(Object username, Object role, Object scope) throws Exception
+	{
+		Map<String, Object> payload = new HashMap<>();
+		payload.put("username", username);
+		payload.put("role", role);
+		payload.put("scope", scope);
+		
+		return Jwts.builder()
+				.claims(payload)
+				.issuedAt(new Date())
+				.expiration(new Date(new Date().getTime() + 86400000))
+				.signWith(key)		
+				.compact();
+	}
 	
 	//Validate JWT
 	public Map<String, Object> validateJWT(String token)throws Exception
@@ -50,6 +65,8 @@ public class JwtService {
 		
 		payload.put("username", claims.get("username"));
 		payload.put("role", claims.get("role"));
+		if(claims.get("scope") != null)
+			payload.put("scope", claims.get("scope"));
 
 		return payload;
 	}
